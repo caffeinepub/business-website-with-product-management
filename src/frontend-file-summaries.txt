@@ -1,0 +1,17 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, defining routes for Home, About, Contact, Products, Admin, and new AdminLogin pages with ThemeProvider and Toaster integration.",
+  "frontend/src/components/Layout.tsx": "Layout wrapper component that renders the Header, main content area with Outlet for nested routes, Footer, and ProfileSetupModal.",
+  "frontend/src/components/Header.tsx": "Responsive navigation header with logo, navigation links, authentication button that redirects to admin login page, mobile menu, and conditional admin link display based on isCallerAdmin query result or custom admin status.",
+  "frontend/src/components/Footer.tsx": "Footer component displaying social media links with appropriate icons and copyright attribution with caffeine.ai branding.",
+  "frontend/src/components/ProfileSetupModal.tsx": "Modal dialog that prompts authenticated users without a profile to enter their name on first login, with the invalid hideClose prop removed.",
+  "frontend/src/pages/HomePage.tsx": "Landing page with hero section featuring welcome text and hero image, feature cards highlighting business benefits, and call-to-action section.",
+  "frontend/src/pages/AboutPage.tsx": "About Us page displaying business description fetched from backend with loading states and fallback messaging.",
+  "frontend/src/pages/ContactPage.tsx": "Contact page showing contact information and social media links in a two-column grid layout with appropriate icons.",
+  "frontend/src/pages/ProductsPage.tsx": "Products catalog page with category filtering, responsive grid layout displaying product cards with images, descriptions, categories, and prices.",
+  "frontend/src/pages/AdminPage.tsx": "Admin panel page with enhanced debugging and improved error display showing the authenticated principal in a more visible format, with retry functionality and better visual feedback for access denied scenarios.",
+  "frontend/src/hooks/useQueries.ts": "Custom React Query hooks with added debug logging in useIsCallerAdmin to help diagnose authentication issues, including console logs for principal verification and admin status checks.",
+  "frontend/src/index.css": "Global styles with OKLCH-based design system featuring a purple/indigo color palette for both light and dark modes.",
+  "frontend/src/pages/AdminLoginPage.tsx": "Admin login page with dual authentication options (username/password and Internet Identity), featuring improved UX with alert about demo credentials being view-only and clearer messaging about full access requirements.",
+  "frontend/src/hooks/useCustomAdminAuth.ts": "Custom hook managing username/password authentication state using localStorage, with login/logout functions (frontend-only implementation for demonstration).",
+  "frontend/src/hooks/useActor.ts": "Hook that initializes the backend actor with proper Internet Identity authentication, ensuring authenticated users' identities are correctly passed to the backend while handling access control initialization appropriately for both anonymous and authenticated contexts."
+}

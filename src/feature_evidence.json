@@ -1,0 +1,25 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-verify-that-the-caller-principal-is-correctly-passed-from-the-frontend-through-the-useactor-hook-when-making-authenticated-backend-calls-ensure-the-actor-creation-in-frontend-src-hooks-useactor-ts-includes-the-identity-from-internet-identity-authentication-context",
+      "featureTitle": "Verify that the caller principal is correctly passed from the frontend through the useActor hook when making authenticated backend calls. Ensure the Actor creation in frontend/src/hooks/useActor.ts includes the identity from Internet Identity authentication context.",
+      "files": [
+        "frontend/src/pages/AdminPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

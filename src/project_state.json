@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "E-commerce app with Internet Identity authentication and admin product management",
+  "architectural_notes": [
+    "Uses Internet Identity for authentication instead of username/password",
+    "Admin access granted to the principal/wallet ID that deployed the app"
+  ],
+  "known_issues": [
+    "Internet Identity authentication denying admin access even for deployer principal",
+    "User principal cauw5-5whvy-4q7pq-4esqg-sexoz-zeru4-ikce3-7ognr-63ddk-haati-tqe still denied admin access after Version 4 deployment"
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-fix-the-custom-admin-authentication-system-so-that-logging-in-with-username-admin-and-password-admin-successfully-grants-admin-access-and-allows-product-management",
+      "title": "Fix the custom admin authentication system so that logging in with username 'admin' and password 'admin' successfully grants admin access and allows product management",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-adminpage-component-correctly-recognizes-custom-admin-authentication-state-and-does-not-block-access-when-logged-in-with-demo-credentials",
+      "title": "Ensure the AdminPage component correctly recognizes custom admin authentication state and does not block access when logged in with demo credentials",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-verify-that-the-frontend-adminpage-component-at-frontend-src-pages-adminpage-tsx-correctly-handles-internet-identity-authentication-state-and-does-not-show-access-denied-messages-when-a-valid-internet-identity-session-exists",
+      "title": "Verify that the frontend AdminPage component at frontend/src/pages/AdminPage.tsx correctly handles Internet Identity authentication state and does not show access denied messages when a valid Internet Identity session exists.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-review-and-fix-the-useactor-hook-in-frontend-src-hooks-useactor-ts-to-ensure-it-properly-passes-internet-identity-authentication-credentials-when-creating-the-backend-actor-enabling-the-backend-to-recognize-authenticated-principals",
+      "title": "Review and fix the useActor hook in frontend/src/hooks/useActor.ts to ensure it properly passes Internet Identity authentication credentials when creating the backend actor, enabling the backend to recognize authenticated principals.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-verify-that-the-caller-principal-is-correctly-passed-from-the-frontend-through-the-useactor-hook-when-making-authenticated-backend-calls-ensure-the-actor-creation-in-frontend-src-hooks-useactor-ts-includes-the-identity-from-internet-identity-authentication-context",
+      "title": "Verify that the caller principal is correctly passed from the frontend through the useActor hook when making authenticated backend calls. Ensure the Actor creation in frontend/src/hooks/useActor.ts includes the identity from Internet Identity authentication context.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Fix Internet Identity admin access - user getting access denied message",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Update the backend access control logic in backend/main.mo to grant admin access to users authenticated with Internet Identity. Ensure the isAdmin function correctly validates Internet Identity principals and returns true for authorized users.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Update the backend access control logic in backend/main.mo to properly recognize and grant admin access to the Internet Identity principal 'cauw5-5whvy-4q7pq-4esqg-sexoz-zeru4-ikce3-7ognr-63ddk-haati-tqe'. Ensure the isAdmin function or equivalent authorization check correctly validates this principal and returns true.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Fix demo admin credentials login issue",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

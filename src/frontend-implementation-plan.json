@@ -1,0 +1,28 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix admin access denial for authenticated Internet Identity principal",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "summary": "Verify that the caller principal is correctly passed from the frontend through the useActor hook when making authenticated backend calls",
+      "acceptanceCriteria": [
+        "The useActor hook correctly attaches the authenticated identity when creating the actor instance",
+        "Backend receives the correct caller principal matching the Internet Identity session",
+        "No anonymous or unauthenticated calls are made when the user is logged in with Internet Identity"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useActor.ts",
+          "operation": "modify",
+          "description": "Review and verify that the actor creation properly uses the identity from useInternetIdentity context when creating the actor instance. Ensure that when identity exists, it is correctly passed to the actor creation method so that backend receives the authenticated principal. Verify the component's usage instructions from the authorization component before implementing. The actor should use the authenticated identity for all backend calls when a user is logged in via Internet Identity, ensuring the backend's { caller } receives the correct principal."
+        },
+        {
+          "path": "frontend/src/pages/AdminPage.tsx",
+          "operation": "modify",
+          "description": "Add debugging or verification logic to confirm that the authenticated principal is being correctly used when making admin-related backend calls. Consider displaying the current principal in development mode to verify it matches the Internet Identity session. Ensure all mutations and queries use the authenticated actor from useActor hook. This helps validate that the frontend is sending the correct caller identity to the backend for admin authorization checks."
+        }
+      ]
+    }
+  ]
+}

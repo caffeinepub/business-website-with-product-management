@@ -1,0 +1,55 @@
+{
+  "kind": "build_request",
+  "title": "Fix admin access denial for authenticated Internet Identity principal",
+  "projectName": "Shop Manager",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-6",
+      "text": "Update the backend access control logic in backend/main.mo to properly recognize and grant admin access to the Internet Identity principal 'cauw5-5whvy-4q7pq-4esqg-sexoz-zeru4-ikce3-7ognr-63ddk-haati-tqe'. Ensure the isAdmin function or equivalent authorization check correctly validates this principal and returns true.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "Access Denied\nYou don't have admin permissions. Only the deployer principal has admin access.\nYour principal: cauw5-5whvy-4q7pq-4esqg-sexoz-zeru4-ikce3-7ognr-63ddk-haati-tqe"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The principal 'cauw5-5whvy-4q7pq-4esqg-sexoz-zeru4-ikce3-7ognr-63ddk-haati-tqe' is recognized as an admin",
+        "The AdminPage no longer shows 'Access Denied' message for this principal",
+        "The principal can successfully add and manage products through the admin interface"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Verify that the caller principal is correctly passed from the frontend through the useActor hook when making authenticated backend calls. Ensure the Actor creation in frontend/src/hooks/useActor.ts includes the identity from Internet Identity authentication context.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The useActor hook correctly attaches the authenticated identity when creating the actor instance",
+        "Backend receives the correct caller principal matching the Internet Identity session",
+        "No anonymous or unauthenticated calls are made when the user is logged in with Internet Identity"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify the immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/main.tsx, frontend/src/components/ui",
+    "Maintain single-actor architecture in backend/main.mo",
+    "Preserve existing custom admin authentication functionality alongside Internet Identity"
+  ],
+  "nonGoals": [
+    "Implementing new authentication methods beyond Internet Identity and custom admin",
+    "Changing the overall admin interface design or user experience",
+    "Modifying the product management features or data models"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
